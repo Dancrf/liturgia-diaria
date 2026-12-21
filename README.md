@@ -1,39 +1,44 @@
 # Liturgia Diária
 
-API que fornece as orações e leituras do dia da Santa Missa (liturgia diária).
+API que fornece as orações, antífonas e leituras do dia da Santa Missa.
 
-## Documentação da API
+[Liturgia de hoje](https://liturgia.up.railway.app/v3/) · [Swagger UI](https://liturgia.up.railway.app/docs)
 
-### Versão em teste
-A nova versão está aberta para testes e sugestões antes do lançamento.
+## Documentação
 
-- **[Documentação da Versão v3 (Beta)](docs/v3/README.md)**
-- **Novidades:** Suporte a múltiplas celebrações por dia (ex.: Missa do Crisma e da Ceia do Senhor na 5ª feira Santa; memória facultativa vs. missa ferial) e leituras como array ordenado.
-- **Feedback:** Caso encontre algum problema ou tenha sugestões, abra uma [Issue](https://github.com/Dancrf/liturgia-diaria/issues).
+### [V3 — Versão atual e recomendada](docs/v3/README.md)
+
+Suporte a múltiplas celebrações para uma mesma data, permitindo consultar a liturgia de acordo com a celebração escolhida pelo sacerdote.
+
+### Versões anteriores
+
+- **[V2](docs/v2/README.md)** — Disponível para aplicações que utilizam a estrutura anterior.
+- **[V1](docs/v1/README.md)** — Descontinuada. Consulte o guia de migração para a V3.
+
+## Consultas
+
+```http
+GET https://liturgia.up.railway.app/v3/
+```
+
+| Consulta | Exemplo |
+| --- | --- |
+| Dia 20 do mês atual | `/v3/20` |
+| 20 de março do ano atual | `/v3/20-03` |
+| 2 de abril de 2027 | `/v3/02-04-2027` |
+| A mesma data por parâmetros | `/v3/?dia=02&mes=04&ano=2027` |
+| Sete dias a partir de hoje | `/v3/?periodo=7` |
+
+As mesmas consultas funcionam com `/v2/`.
+
+## Correções e sugestões
+
+Para informar um erro, [abra uma issue](https://github.com/Dancrf/liturgia-diaria/issues) com a versão da API, a data e a celebração.
 
 ---
 
-### 📚 Documentação da API
+## Contribua com a manutenção
 
-#### Versão Atual (Estável)
-- [Documentação da Versão v2](docs/v2/README.md) **← versão atual**
+Se a API está sendo útil para você, qualquer contribuição é bem-vinda!
 
-#### Versões Anteriores
-| Versão | Status | Previsão de Desativação |
-|--------|--------|-------------------------|
-| [v1](docs/v1/README.md) | Depreciada | 01/12/2026 |
-
----
-
-### Histórico de versões
-
-- **v2** — Suporte a celebrações com leituras além das convencionais "primeira" e "segunda"; ou evangelho (ex: Vigília Pascal).
-- **v1** — Versão inicial.
-
----
-
-### Contribua com a manutenção
-
-Se a API está sendo útil, qualquer ajuda é bem-vinda:
-
-- [livepix.gg/brazil](https://livepix.gg/brazil)
+**[Contribuir pelo LivePix](https://livepix.gg/brazil)**

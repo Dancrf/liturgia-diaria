@@ -1,27 +1,53 @@
-# Documentação da V2
+# Liturgia Diária • V2
 
+A V2 retorna uma liturgia por dia. Para consultar várias celebrações na mesma data, use a [V3](../v3/README.md).
 
-### Principais mudanças:
+## Consultas
 
-  - Nesta versão, as orações e leituras foram agrupadas e cada leitura é retornada como um Array. Essa mudança foi implementada para suportar dias com mais de uma possibilidade para a leitura ou evangelho ou quando há mais leituras do que apenas a primeira e a segunda, como na Vigília Pascal.
-  - A Oração do Dia agora é chamada de Coleta.
-  - Orações extras como a Benção do Fogo no Sábado Santo estarão na propriedade "extras" que retorna uma lista. O mesmo serve para as leituras.
-
-
-#### Para retornar a liturgia do dia
-
-```
-  GET https://liturgia.up.railway.app/v2/
+```http
+GET https://liturgia.up.railway.app/v2/
+GET https://liturgia.up.railway.app/v2/04-04-2026
+GET https://liturgia.up.railway.app/v2/?dia=16&mes=05&ano=2027
+GET https://liturgia.up.railway.app/v2/?periodo=3
 ```
 
+Sem parâmetros, a API retorna a liturgia de hoje pelo horário de Brasília. Para consultar outra data, use `DD`, `DD-MM` ou `DD-MM-AAAA` na URL ou informe os parâmetros abaixo.
 
-Resultado:
+| Parâmetro | Descrição |
+| --- | --- |
+| `dia` | Obrigatório na consulta por data. Aceita um ou dois algarismos. |
+| `mes` | Mês com um ou dois algarismos. Se omitido, usa o mês atual. |
+| `ano` | Ano com quatro algarismos. Se omitido, usa o ano atual. |
+| `periodo` | Número inteiro positivo de dias a partir de hoje, limitado a sete. |
+
+A consulta por período retorna um array, mesmo com `periodo=1`, e omite os dias sem dados. Se houver uma data na consulta, ela tem prioridade sobre `periodo` e o retorno é um único objeto.
+
+## Leituras
+
+A resposta traz `data`, `liturgia`, `cor`, `oracoes`, `leituras` e `antifonas`. Em `leituras`, cada propriedade contém um array.
+
+| Propriedade | Conteúdo |
+| --- | --- |
+| `primeiraLeitura` | Primeira leitura e suas formas alternativas |
+| `salmo` | Salmo responsorial com referência, refrão e texto |
+| `segundaLeitura` | Segunda leitura, quando houver |
+| `evangelho` | Evangelho e suas formas alternativas |
+| `extras` | Leituras adicionais, sequências e outros textos |
+
+Na [Vigília Pascal de 2026](https://liturgia.up.railway.app/v2/04-04-2026), `leituras.primeiraLeitura` contém as formas longa e breve da leitura do Gênesis. Já `leituras.salmo` reúne os oito salmos da celebração.
+
+## Orações e antífonas
+
+As orações ficam em `oracoes.coleta`, `oracoes.oferendas` e `oracoes.comunhao`. Orações adicionais, como a bênção do fogo na Vigília Pascal, ficam em `oracoes.extras`, com `titulo` e `texto`.
+
+As antífonas ficam em `antifonas.entrada` e `antifonas.comunhao`.
+
+<details>
+<summary>Resposta completa de 04/04/2026</summary>
 
 ```json
-// http://liturgia.up.railway.app/v2/
-
 {
-  "data": "19/04/2025",
+  "data": "04/04/2026",
   "liturgia": "Sábado Santo - Vigília Pascal",
   "cor": "Branco",
   "oracoes": {
@@ -65,7 +91,7 @@ Resultado:
   },
   "leituras": {
     "primeiraLeitura": [
-      { // Duas formas para a 1ª Leitura
+      {
         "referencia": "Gn 1, 1-2, 2 (Forma Longa)",
         "titulo": "Leitura do Livro do Gênesis",
         "texto": "No princípio Deus criou o céu e a terra. 2A terra estava deserta e vazia, as trevas cobriam a face do abismo e o Espírito de Deus pairava sobre as águas. 3Deus disse: “Faça-se a luz!” E a luz se fez. 4Deus viu que a luz era boa e separou a luz das trevas. 5E à luz Deus chamou “dia” e às trevas, “noite”. Houve uma tarde e uma manhã: primeiro dia. 6Deus disse: “Faça-se um firmamento entre as águas, separando umas das outras”. 7E Deus fez o firmamento, e separou as águas que estavam embaixo das que estavam em cima do firmamento. E assim se fez. 8Ao firmamento Deus chamou “céu”. Houve uma tarde e uma manhã: segundo dia. 9Deus disse: “Juntem-se as águas que estão debaixo do céu num só lugar e apareça o solo enxuto!” E assim se fez. 10Ao solo enxuto Deus chamou “terra” e ao ajuntamento das águas, “mar”. E Deus viu que era bom. 11Deus disse: “A terra faça brotar vegetação e plantas que deem semente, e árvores frutíferas que deem fruto segundo a sua espécie, que tenham nele a sua semente sobre a terra”. E assim se fez. 12E a terra produziu vegetação e plantas que trazem semente segundo a sua espécie, e árvores que dão fruto tendo nele a semente da sua espécie. E Deus viu que era bom. 13Houve uma tarde e uma manhã: terceiro dia. 14Deus disse: “Façam-se luzeiros no firmamento do céu, para separar o dia da noite. Que sirvam de sinais para marcar as festas, os dias e os anos, 15e que resplandeçam no firmamento do céu e iluminem a terra”. E assim se fez. 16Deus fez os dois grandes luzeiros: o luzeiro maior para presidir o dia, e o luzeiro menor para presidir à noite, e as estrelas. 17Deus colocou-os no firmamento do céu para alumiar a terra, 18para presidir ao dia e à noite e separar a luz das trevas. E Deus viu que era bom. 19E houve uma tarde e uma manhã: quarto dia. 20Deus disse: “Fervilhem as águas de seres animados de vida e voem pássaros sobre a terra, debaixo do firmamento do céu”. 21Deus criou os grandes monstros marinhos e todos os seres vivos que nadam, em multidão, nas águas, segundo as suas espécies, e todas as aves, segundo as suas espécies. E Deus viu que era bom. 22E Deus os abençoou, dizendo: “Sede fecundos e multiplicai-vos e enchei as águas do mar, e que as aves se multipliquem sobre a terra”. 23Houve uma tarde e uma manhã: quinto dia. 24Deus disse: “Produza a terra seres vivos segundo as suas espécies, animais domésticos, répteis e animais selvagens, segundo as suas espécies”. E assim se fez. 25Deus fez os animais selvagens, segundo as suas espécies, os animais domésticos, segundo as suas espécies e todos os répteis do solo, segundo as suas espécies. E Deus viu que era bom. 26Deus disse: “Façamos o homem à nossa imagem e segundo a nossa semelhança, para que domine sobre os peixes do mar, sobre as aves do céu, sobre os animais de toda a terra, e sobre todos os répteis que rastejam sobre a terra”. 27E Deus criou o homem à sua imagem, à imagem de Deus ele o criou: homem e mulher os criou. 28E Deus os abençoou e lhes disse: “Sede fecundos e multiplicai-vos, enchei a terra e submetei-a! Dominai sobre os peixes do mar, sobre os pássaros do céu e sobre todos os animais que se movem sobre a terra”. 29E Deus disse: “Eis que vos entrego todas as plantas que dão semente sobre a terra, e todas as árvores que produzem fruto com sua semente, para vos servirem de alimento. 30E a todos os animais da terra, e a todas as aves do céu, e a tudo o que rasteja sobre a terra e que é animado de vida, eu dou todos os vegetais para alimento”. E assim se fez. 31E Deus viu tudo quanto havia feito, e eis que tudo era muito bom. Houve uma tarde e uma manhã: sexto dia. 2, 1E assim foram concluídos o céu e a terra com todo o seu exército. 2No sétimo dia, Deus considerou acabada toda a obra que tinha feito; e no sétimo dia descansou de toda a obra que fizera."
@@ -81,6 +107,11 @@ Resultado:
         "referencia": "Sl 103",
         "refrao": "Enviai o vosso Espírito, Senhor, e da terra toda a face renovai.",
         "texto": "— Bendize, ó minha alma, ao Senhor! Ó meu Deus e meu Senhor, como sois grande! De majestade e esplendor vos revestis e de luz vos envolveis como num manto.\n— A terra vós firmastes em suas bases, ficará firme pelos séculos sem fim; os mares a cobriam como um manto, e as águas envolviam as montanhas.\n— Fazeis brotar em meio aos vales as nascentes que passam serpeando entre as montanhas; às suas margens vêm morar os passarinhos, entre os ramos eles erguem o seu canto.\n— De vossa casa as montanhas irrigais, com vossos frutos saciais a terra inteira; fazeis crescer os verdes pastos para o gado e as plantas que são úteis para o homem.\n— Quão numerosas, ó Senhor, são vossas obras, e que sabedoria em todas elas! Encheu-se a terra com as vossas criaturas! Bendize, ó minha alma, ao Senhor!"
+      },
+      {
+        "referencia": "Sl 15(16)",
+        "refrao": "Guardai-me, ó Deus, porque em vós me refugio!",
+        "texto": "— Ó Senhor, sois minha herança e minha taça, meu destino está seguro em vossas mãos! Tenho sempre o Senhor ante meus olhos, pois, se o tenho a meu lado, não vacilo.\n— Eis por que meu coração está em festa, † minha alma rejubila de alegria e até meu corpo no repouso está tranquilo; pois não haveis de me deixar entregue à morte, nem vosso amigo conhecer a corrupção.\n— Vós me ensinais vosso caminho para a vida; † junto a vós, felicidade sem limites, delícia eterna e alegria ao vosso lado!"
       },
       {
         "referencia": "Ex 15, 1-6. 17-18",
@@ -115,16 +146,16 @@ Resultado:
     ],
     "segundaLeitura": [
       {
-        "referencia": "Gn 22, 1-2. 9a. 10-13. 15-18",
+        "referencia": "Gn 22, 1-2. 9a. 10-13. 15-18 (Forma Longa)",
         "titulo": "Leitura do Livro do Gênesis",
         "texto": "Naqueles dias, 1Deus pôs Abraão à prova. Chamando-o, disse: “Abraão!” E ele respondeu: “Aqui estou”. 2E Deus disse: “Toma teu filho único, Isaac, a quem tanto amas, dirige-te à terra de Moriá, e oferece-o ali em holocausto sobre um monte que eu te indicar”. 9aChegados ao lugar indicado por Deus, Abraão ergueu um altar, colocou a lenha em cima, amarrou o filho e o pôs sobre a lenha em cima do altar. 10Depois, estendeu a mão, empunhando a faca para sacrificar o filho. 11E eis que o anjo do Senhor gritou do céu, dizendo: “Abraão! Abraão!” Ele respondeu: “Aqui estou!”. 12E o anjo lhe disse: “Não estendas a mão contra teu filho e não lhe faças nenhum mal! Agora sei que temes a Deus, pois não me recusaste teu filho único”. 13Abraão, erguendo os olhos, viu um carneiro preso num espinheiro pelos chifres; foi buscá-lo e ofereceu-o em holocausto no lugar do seu filho. 15O anjo do Senhor chamou Abraão, pela segunda vez, do céu, 16e lhe disse: “Juro por mim mesmo — oráculo do Senhor —, uma vez que agiste desse modo e não me recusaste teu filho único, 17eu te abençoarei e tornarei tão numerosa tua descendência como as estrelas do céu e como as areias da praia do mar. Teus descendentes conquistarão as cidades dos inimigos. 18Por tua descendência serão abençoadas todas as nações da terra, porque me obedeceste”."
       }
     ],
     "evangelho": [
       {
-        "referencia": "Lc 24, 1-12",
-        "titulo": "Proclamação do Evangelho de Jesus Cristo ✠ segundo Lucas",
-        "texto": "1No primeiro dia da semana, bem de madrugada, as mulheres foram ao túmulo de Jesus, levando os perfumes que haviam preparado. 2Elas encontraram a pedra do túmulo removida. 3Mas, ao entrar, não encontraram o corpo do Senhor Jesus 4e ficaram sem saber o que estava acontecendo. Nisso, dois homens com roupas brilhantes pararam perto delas. 5Tomadas de medo, elas olhavam para o chão, mas os dois homens disseram: “Por que estais procurando entre os mortos aquele que está vivo? 6Ele não está aqui. Ressuscitou! Lembrai-vos do que ele vos falou quando ainda estava na Galileia: 7‘O Filho do homem deve ser entregue nas mãos dos pecadores, ser crucificado e ressuscitar ao terceiro dia’”. 8Então as mulheres se lembraram das palavras de Jesus. 9Voltaram do túmulo e anunciaram tudo isso aos onze e a todos os outros. 10Eram Maria Madalena, Joana e Maria, mãe de Tiago. Também as outras mulheres que estavam com elas contaram essas coisas aos apóstolos. 11Mas eles acharam que tudo isso era desvario e não acreditaram. 12Pedro, no entanto, levantou-se e correu ao túmulo. Olhou para dentro e viu apenas os lençóis. Então voltou para casa, admirado com o que havia acontecido."
+        "referencia": "Mt 28,1-10",
+        "titulo": "Proclamação do Evangelho de Jesus Cristo ✠ segundo Mateus",
+        "texto": "1Depois do sábado, ao amanhecer do primeiro dia da semana, Maria Madalena e a outra Maria foram ver o sepulcro. 2De repente, houve um grande tremor de terra: o anjo do Senhor desceu do céu e, aproximando-se, retirou a pedra e sentou-se nela. 3Sua aparência era como um relâmpago, e suas vestes eram brancas como a neve. 4Os guardas ficaram com tanto medo do anjo, que tremeram e ficaram como mortos. 5Então o anjo disse às mulheres: “Não tenhais medo! Sei que procurais Jesus, que foi crucificado. 6Ele não está aqui! Ressuscitou, como havia dito! Vinde ver o lugar em que ele estava. 7Ide depressa contar aos discípulos que ele ressuscitou dos mortos e que vai à vossa frente para a Galileia. Lá vós o vereis. É o que tenho a dizer-vos”. 8As mulheres partiram depressa do sepulcro. Estavam com medo, mas correram com grande alegria para dar a notícia aos discípulos. 9De repente, Jesus foi ao encontro delas e disse: “Alegrai-vos!” As mulheres aproximaram-se e prostraram-se diante de Jesus, abraçando seus pés. 10Então Jesus disse a elas: “Não tenhais medo. Ide anunciar aos meus irmãos que se dirijam para a Galileia. Lá eles me verão”."
       }
     ],
     "extras": [
@@ -177,87 +208,11 @@ Resultado:
 }
 ```
 
+</details>
 
-A propriedade cor pode retornar as seguintes strings:
- - Verde
- - Vermelho
- - Roxo
- - Rosa
- - Branco
+## Erros de consulta
 
-### Para retornar um período de liturgias
+- **400** — Data ou período inválido.
+- **404** — Nenhuma liturgia disponível para a data ou o período solicitado.
 
-Você pode utilizar o parâmetro `periodo` para retornar múltiplas liturgias a partir da data atual. O valor informado representa a quantidade de dias que deseja retornar, incluindo o dia de hoje.
-
-```
-  GET https://liturgia.up.railway.app/v2/?periodo=7
-```
-
-Esse exemplo retorna as liturgias dos próximos 7 dias, incluindo a de hoje.
-> ⚠️ O valor máximo permitido para `periodo` é 7.
->
-> Caso o parâmetro `periodo` seja utilizado junto com `dia`, `mes` ou `ano`, ele será ignorado. O período sempre parte da data atual.
-
-
-#
-
-#### Para retornar a liturgia de um dia específico através de query
-
-```
-  GET https://liturgia.up.railway.app/v2/?dia=[dia]&mes=[mes]
-```
-
-| Query   | Tipo       | Descrição                           |
-| :---------- | :--------- | :---------------------------------- |
-| `dia` | `string` | **Obrigatório**. O dia da liturgia |
-| `mes` | `string` | O mês que deseja *(por padrão o mês atual)* |
-| `ano` | `string` | O ano que deseja *(por padrão o ano atual)* |
-
-Exemplo:
-
-```
-https://liturgia.up.railway.app/v2/?dia=20&mes=03
-```
-Retornará a Liturgia do dia 20 do mês de março deste ano.
-
-
-
-```
-https://liturgia.up.railway.app/v2/?dia=20&mes=03&ano=2024
-```
-Retornará a Liturgia do dia 20 do mês de março de 2024.
-
-#
-
-
-#### Para retornar a liturgia de um dia específico através de parâmetros
-
-```
-  GET https://liturgia.up.railway.app/v2/{dia}-{mes}
-```
-
-| Parâmetro   | Tipo       | Descrição                           |
-| :---------- | :--------- | :---------------------------------- |
-| `dia` | `string` | **Obrigatório**. O dia da liturgia |
-| `mes` | `string` | O mês que deseja *(por padrão o mês atual)* |
-| `ano` | `string` | O ano que deseja *(por padrão o ano atual)* |
-
-Exemplo:
-
-```
-https://liturgia.up.railway.app/20-03
-```
-Também retornará a Liturgia do dia 20 do mês de março.
-
-#
-
-### Caso a liturgia não seja encontrada
-
-Quando não houver liturgia disponível para a data informada, a API retornará um erro com status 404 e um objeto informando que a liturgia não foi encontrada. Por exemplo:
-
-```json
-{
-  "erro": "Não encontramos nenhuma liturgia para esta data",
-  "data": "01/02/2080"
-}
-```
+[Início](../../README.md) · [Swagger UI](https://liturgia.up.railway.app/docs)
