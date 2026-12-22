@@ -123,6 +123,18 @@ Neste exemplo, a Missa da Ceia do Senhor é a principal, embora apareça em segu
         },
         {
           "ordem": 4,
+          "tipo": "aclamacao",
+          "rotulo": "Aclamação ao Evangelho",
+          "opcoes": [
+            {
+              "referencia": "Is 61,1 (Lc 4,18)",
+              "refrao": "Louvor e honra a vós, Senhor Jesus.",
+              "texto": "O Espírito do Senhor sobre mim fez a sua unção, enviou-me aos empobrecidos a fazer feliz proclamação!"
+            }
+          ]
+        },
+        {
+          "ordem": 5,
           "tipo": "evangelho",
           "rotulo": "Evangelho",
           "opcoes": [
@@ -189,6 +201,18 @@ Neste exemplo, a Missa da Ceia do Senhor é a principal, embora apareça em segu
         },
         {
           "ordem": 4,
+          "tipo": "aclamacao",
+          "rotulo": "Aclamação ao Evangelho",
+          "opcoes": [
+            {
+              "referencia": "Jo 13,34",
+              "refrao": "Glória a vós, ó Cristo, Verbo de Deus.",
+              "texto": "Eu vos dou este novo Mandamento, nova ordem agora vos dou, que, também, vos ameis uns aos outros, como eu vos amei, diz o Senhor."
+            }
+          ]
+        },
+        {
+          "ordem": 5,
           "tipo": "evangelho",
           "rotulo": "Evangelho",
           "opcoes": [
@@ -215,13 +239,13 @@ O array `leituras` segue a ordem da Missa. Cada item contém `ordem`, `tipo`, `r
 | --- | --- |
 | `leitura` | Primeira Leitura, Segunda Leitura, Epístola |
 | `salmo` | Salmo Responsorial |
-| `aclamacao` | Aclamação ao Evangelho *(em breve)* |
+| `aclamacao` | Aclamação ao Evangelho |
 | `evangelho` | Evangelho |
 | `extra` | Proclamação da Páscoa, Sequência de Pentecostes |
 
 ### Propriedades de cada opção
 
-O array `opcoes` contém pelo menos um objeto. Em cada objeto, **apenas `texto` é obrigatório**. Os demais campos são opcionais. Todos os valores são do tipo `string`.
+O array `opcoes` contém pelo menos um objeto, e `texto` é o único campo obrigatório de cada opção. Na aclamação, `texto` traz o versículo, `refrao` traz a resposta e `referencia` pode ser `null` quando a fonte não indica uma passagem bíblica, como acontece em algumas solenidades que usam aclamações da tradição litúrgica da Igreja.
 
 Em uma leitura do tipo `extra`, o nome do texto, como “Proclamação da Páscoa (Exulte)”, fica em `rotulo`, no mesmo nível de `opcoes`.
 
